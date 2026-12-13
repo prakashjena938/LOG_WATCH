@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ username: '', gmail: '', password: '' });
+  const [form, setForm] = useState({ username: '', email: '', password: '' });
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -16,7 +16,9 @@ export default function Register() {
     setSuccess('');
     setSubmitting(true);
     try {
-      await register(form);
+      // Backend still expects the field as "gmail" — only the local
+      // variable name changes here, the wire payload is unchanged.
+      await register({ username: form.username, gmail: form.email, password: form.password });
       setSuccess('Account created. Redirecting to sign in…');
       setTimeout(() => navigate('/login'), 1200);
     } catch (err) {
@@ -29,8 +31,8 @@ export default function Register() {
   return (
     <div className="auth-page">
       <form className="card auth-card" onSubmit={handleSubmit}>
-        <h1>Create account</h1>
-        <p className="muted">Set up access to your LogFetch dashboard.</p>
+        <h1>Create an account</h1>
+        <p className="muted">Welcoe to the LOGWATCH</p>
 
         {error && <div className="alert">{error}</div>}
         {success && <div className="alert alert-success">{success}</div>}
@@ -50,8 +52,8 @@ export default function Register() {
           Email
           <input
             type="email"
-            value={form.gmail}
-            onChange={(e) => setForm({ ...form, gmail: e.target.value })}
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
             required
           />
         </label>

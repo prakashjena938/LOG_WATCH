@@ -14,8 +14,8 @@ export default function Login() {
     setError('');
     setSubmitting(true);
     try {
-      await login(form);
-      navigate('/dashboard');
+      const data = await login(form);
+      navigate(`/${data.username}/fetchform`);
     } catch (err) {
       setError(err.message || 'Login failed');
     } finally {
@@ -27,7 +27,7 @@ export default function Login() {
     <div className="auth-page">
       <form className="card auth-card" onSubmit={handleSubmit}>
         <h1>LogFetch</h1>
-        <p className="muted">Sign in to fetch and analyse remote logs.</p>
+        <p className="muted">Welcome back</p>
 
         {error && <div className="alert">{error}</div>}
 
@@ -53,7 +53,7 @@ export default function Login() {
         </label>
 
         <button type="submit" className="btn-primary" disabled={submitting}>
-          {submitting ? 'Signing in…' : 'Sign in'}
+          {submitting ? 'Signing in…' : 'Log In'}
         </button>
 
         <p className="muted center">
