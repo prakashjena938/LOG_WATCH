@@ -1,5 +1,12 @@
 const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/+$/, '');
 
+let unauthorizedHandler = null;
+
+// AuthContext registers a callback here; it runs when the server rejects the token.
+export function setUnauthorizedHandler(fn) {
+  unauthorizedHandler = fn;
+}
+
 function getToken() {
   return localStorage.getItem('logfetch_token');
 }
@@ -28,6 +35,10 @@ async function request(path, { method = 'GET', body, auth = true } = {}) {
   }
 
   if (!res.ok) {
+    // Expired or invalid token on a protected call: let the app log the user out.
+    if (auth && (res.status === 401 || res.status === 403) && unauthorizedHandler) {
+      unauthorizedHandler();
+    }
     const message =
       (data && typeof data === 'object' && (data.message || data)) ||
       `Request failed with status ${res.status}`;
