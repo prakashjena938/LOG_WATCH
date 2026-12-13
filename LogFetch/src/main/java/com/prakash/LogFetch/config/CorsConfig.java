@@ -1,5 +1,4 @@
-package com.example.logfetch.config; // change to your package
-
+package com.prakash.LogFetch.config;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Value;
