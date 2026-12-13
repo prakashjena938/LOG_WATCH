@@ -30,10 +30,6 @@ public class UserPrincipal implements UserDetails {
         return user.getUsername();
     }
 
-    public String getGmail() {
-        return user.getGmail();
-    }
-
     @Override
     public boolean isAccountNonExpired() {
         return true;
@@ -53,4 +49,12 @@ public class UserPrincipal implements UserDetails {
     public boolean isEnabled() {
         return true;
     }
+
+
+    public UserRegistry getUser() { return user; }
+    public String getGmail() {
+        return user.getGmail();
+    }
+
+
 }
