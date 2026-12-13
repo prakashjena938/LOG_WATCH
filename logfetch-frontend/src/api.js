@@ -42,7 +42,9 @@ async function request(path, { method = 'GET', body, auth = true } = {}) {
     const message =
       (data && typeof data === 'object' && (data.message || data)) ||
       `Request failed with status ${res.status}`;
-    throw new Error(typeof message === 'string' ? message : JSON.stringify(message));
+    const error = new Error(typeof message === 'string' ? message : JSON.stringify(message));
+    error.status = res.status;
+    throw error;
   }
 
   return data;
@@ -53,4 +55,5 @@ export const api = {
   login: (user) => request('/login', { method: 'POST', body: user, auth: false }),
   analyseLog: (logRequest) => request('/api/log/analyse', { method: 'POST', body: logRequest }),
   getLastResult: () => request('/api/log/show'),
+  getHistory: () => request('/api/log/history'),
 };
